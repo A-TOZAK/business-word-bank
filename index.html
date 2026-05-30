@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="マーケティング・営業・クリエイティブ・Web・法律・数値の基礎ビジネス用語を、やさしい意味・使い方・生成AIプロンプトつきで調べられる用語集。マインドマップとプロンプト集も搭載。">
+    <title>ビジネスワードバンク｜意味とAIプロンプトで引く実務用語集</title>
+    <link rel="stylesheet" href="assets/styles.css?v=5">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <p class="brand-kicker">LiFE with <span class="edition-badge" data-edition-label>v1</span></p>
+          <h1>💼 ビジネスワードバンク</h1>
+          <p class="lead">言葉の意味と「AIへの使い方」をセットで引ける、実務のための用語集。</p>
+        </div>
+        <nav class="view-tabs" aria-label="表示切り替え">
+          <button class="tab active" data-view="dictionary" type="button">📖 用語を引く</button>
+          <button class="tab" data-view="mindmap" type="button">🧠 マインドマップ</button>
+          <button class="tab" data-view="prompts" type="button">⚡ プロンプト集</button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ===== 辞典ビュー ===== -->
+      <section class="view view-dictionary active" data-view-panel="dictionary">
+        <div class="search-band">
+          <div class="search-inner">
+            <label class="search-box">
+              <span class="visually-hidden">用語を検索</span>
+              <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="searchInput" type="search" placeholder="例: LTV、クロージング、SEO、著作権、損益分岐点…" autocomplete="off">
+            </label>
+            <p class="search-hint">英語・カタカナ・日本語、どれでもOK。意味の中の言葉でも探せます。</p>
+            <div id="searchSuggest" class="search-suggest" hidden></div>
+          </div>
+        </div>
+
+        <div class="category-band" aria-label="カテゴリーで探す">
+          <button class="cat-chip active" data-filter-cat="all">すべて</button>
+          <div id="catChips" class="cat-chips"></div>
+        </div>
+
+        <div class="results-head">
+          <p class="eyebrow"><span id="resultCount">0</span>語を表示中</p>
+          <button class="button soft" id="resetFilters">リセット</button>
+        </div>
+
+        <div class="term-grid" id="termGrid"></div>
+        <p class="empty-state" id="emptyState" hidden>
+          見つかりませんでした。別の言い方で検索するか、関連しそうなカテゴリーを開いてみてください。
+        </p>
+      </section>
+
+      <!-- ===== マインドマップビュー ===== -->
+      <section class="view view-mindmap" data-view-panel="mindmap" hidden>
+        <div class="mindmap-head">
+          <div>
+            <p class="eyebrow">関連でたどる</p>
+            <h2>🧠 マインドマップ</h2>
+            <p class="mindmap-desc">大きなキーワードから枝をたどって、つながる言葉を見つけよう。ノードをタップすると意味とAIプロンプトが開きます。</p>
+          </div>
+          <div class="mindmap-roots" id="mindmapRoots" aria-label="中心キーワードを選ぶ"></div>
+        </div>
+        <div class="mindmap-stage">
+          <div class="mindmap-scroll" id="mindmapScroll">
+            <svg id="mindmapSvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ビジネス用語のマインドマップ"></svg>
+          </div>
+          <p class="mindmap-legend">中心＝カテゴリー / 内側＝テーマ / 外側＝用語（タップで詳細）</p>
+        </div>
+      </section>
+
+      <!-- ===== プロンプト集ビュー ===== -->
+      <section class="view view-prompts" data-view-panel="prompts" hidden>
+        <div class="prompts-head">
+          <p class="eyebrow">そのまま使える</p>
+          <h2>⚡ 仕事で使えるプロンプト集</h2>
+          <p class="prompts-desc">[ ] の部分を自分の情報に置き換えて、生成AIに貼り付けてください。コピーボタンで丸ごとコピーできます。</p>
+        </div>
+        <div class="prompt-grid" id="promptGrid"></div>
+        <p class="source-note" id="promptNote"></p>
+      </section>
+    </main>
+
+    <!-- 用語モーダル -->
+    <dialog class="term-dialog" id="termDialog">
+      <div class="dialog-body">
+        <button class="icon-button close-button" id="closeDialog" type="button" aria-label="閉じる">×</button>
+        <div id="dialogContent"></div>
+      </div>
+    </dialog>
+
+    <!-- プロンプトモーダル -->
+    <dialog class="prompt-dialog" id="promptDialog">
+      <div class="dialog-body">
+        <button class="icon-button close-button" id="closePromptDialog" type="button" aria-label="閉じる">×</button>
+        <div id="promptDialogContent"></div>
+      </div>
+    </dialog>
+
+    <footer class="site-footer">
+      <p>ビジネスワードバンク <span data-edition-label>v1</span> ／ LiFE with</p>
+      <p id="footerNote"></p>
+    </footer>
+
+    <script src="data/terms.js"></script>
+    <script src="data/terms-marketing.js"></script>
+    <script src="data/terms-sales.js"></script>
+    <script src="data/terms-creative.js"></script>
+    <script src="data/terms-web.js"></script>
+    <script src="data/terms-ai.js"></script>
+    <script src="data/terms-dev.js"></script>
+    <script src="data/terms-legal.js"></script>
+    <script src="data/terms-finance.js"></script>
+    <script src="data/terms-general.js"></script>
+    <script src="data/prompts.js"></script>
+    <script src="assets/app.js?v=3"></script>
+    <script src="assets/mindmap.js?v=3"></script>
+  </body>
+</html>
